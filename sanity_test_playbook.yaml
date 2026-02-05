@@ -1,0 +1,8 @@
+---
+- name: Test Ansible Connectivity
+  hosts: all
+  gather_facts: no  # Skipping fact gathering for a lightweight test
+  tasks:
+    - name: Ping the hosts
+      ansible.builtin.ping:
+

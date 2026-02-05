@@ -1,0 +1,2 @@
+ansible all -m shell -a "cat /etc/redhat-release; lscpu" -i inventory.ini
+ansible all -m shell -a "rpm -qi basesystem" -i inventory.ini

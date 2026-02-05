@@ -1,0 +1,17 @@
+---
+- name: Run a command on remote hosts
+  hosts: all
+  tasks:
+    - name: Check redhat release
+      ansible.builtin.shell: "cat /etc/redhat-release"
+      register: release
+    - name: Run a custom command
+      ansible.builtin.shell: 
+        cmd: "lscpu"
+      register: lscpu_output
+    - name: Print the lscpu output
+      ansible.builtin.debug:
+        msg:
+          - "{{ release.stdout_lines }}"
+          - "{{ lscpu_output.stdout_lines}}"
+
